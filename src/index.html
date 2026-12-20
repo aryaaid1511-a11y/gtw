@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="id" data-theme="galaxy">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self' 'unsafe-inline'; script-src 'self'; img-src 'self' data: https:">
+<title>ToolsOptimizeMine</title>
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<canvas id="stars"></canvas>
+<div class="titlebar"><img class="logo" src="logo.png" alt=""><span>ToolsOptimizeMine</span></div>
+<div class="app">
+  <nav>
+    <button data-v="home" class="on"><svg viewBox="0 0 24 24"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg>Beranda</button>
+    <button data-v="convert"><svg viewBox="0 0 24 24"><path d="M17 1l4 4-4 4M3 11V9a4 4 0 0 1 4-4h14M7 23l-4-4 4-4M21 13v2a4 4 0 0 1-4 4H3"/></svg>Convert</button>
+    <button data-v="optimize"><svg viewBox="0 0 24 24"><path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"/></svg>Optimize</button>
+    <button data-v="search"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/></svg>Cari Pack</button>
+    <span class="grow"></span>
+    <button data-v="settings"><svg viewBox="0 0 24 24"><path d="M4 21v-7M4 10V3M12 21v-9M12 8V3M20 21v-5M20 12V3M1 14h6M9 8h6M17 16h6"/></svg>Setting</button>
+  </nav>
+  <main>
+    <section class="view active" id="v-home">
+      <div class="hero"><img src="logo.png" alt=""><div><h1>Selamat datang</h1><p class="sub">Pilih fitur utama untuk mulai.</p></div></div>
+      <div class="grid2">
+        <button class="card big" data-v="convert"><span class="gi g1"><svg viewBox="0 0 24 24"><path d="M17 1l4 4-4 4M3 11V9a4 4 0 0 1 4-4h14M7 23l-4-4 4-4M21 13v2a4 4 0 0 1-4 4H3"/></svg></span><h3>Convert Texture</h3><p>Ubah texture pack Java ke Bedrock, atau sebaliknya.</p></button>
+        <button class="card big" data-v="optimize"><span class="gi g2"><svg viewBox="0 0 24 24"><path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"/></svg></span><h3>Optimize Texture</h3><p>Hapus file tidak penting dan kecilkan ukuran sekecil mungkin.</p></button>
+        <button class="card big wide" data-v="search"><span class="gi g3"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/></svg></span><h3>Cari Texture Pack</h3><p>Cari dan unduh texture pack dari Modrinth dan CurseForge.</p></button>
+      </div>
+      <p class="credit">ToolsOptimizeMine v1.50 &middot; Dibuat oleh <b>MorganTzyy</b> &middot; Didukung oleh <b>Claude AI</b></p>
+    </section>
+
+    <section class="view" id="v-convert">
+      <h1>Convert Texture</h1><p class="sub">Masukkan file texture pack, lalu pilih arah konversi.</p>
+      <div class="seg" id="seg" data-m="j2b"><button data-m="j2b" class="on">Java &rarr; Bedrock</button><button data-m="b2j">Bedrock &rarr; Java</button></div>
+      <div class="drop" data-k="convert"></div><div class="out" data-k="convert"></div>
+      <label class="pf" id="pfbox">pack_format Java <input id="pf" type="number" value="34" min="1"></label>
+      <div class="runzone" data-k="convert"></div>
+    </section>
+
+    <section class="view" id="v-optimize">
+      <h1>Optimize Texture</h1><p class="sub">Perkecil ukuran texture pack tanpa ribet.</p>
+      <div class="drop" data-k="optimize"></div><div class="out" data-k="optimize"></div>
+      <div class="opts">
+        <label class="sw"><input type="checkbox" id="o-docs" checked><i></i><span>Hapus dokumen di folder utama (txt, md, url)</span></label>
+        <label class="sw"><input type="checkbox" id="o-json" checked><i></i><span>Perkecil JSON / mcmeta</span></label>
+        <label class="sw"><input type="checkbox" id="o-lossy"><i></i><span>Kompres maksimal PNG (256 warna, paling kecil)</span></label>
+      </div>
+      <p class="hint">Selalu dihapus: Thumbs.db, .DS_Store, .psd, .xcf, .blend, .bak, .tmp, dll.</p>
+      <div class="runzone" data-k="optimize"></div>
+    </section>
+
+    <section class="view" id="v-search">
+      <h1>Cari Texture Pack</h1><p class="sub">Cari dan unduh langsung dari Modrinth atau CurseForge.</p>
+      <div class="seg" id="seg2" data-m="modrinth"><button data-m="modrinth" class="on">Modrinth</button><button data-m="curseforge">CurseForge</button></div>
+      <div class="sbar">
+        <input id="s-q" class="inp grow" placeholder="Nama texture pack (kosongkan untuk melihat yang populer)">
+        <input id="s-ver" class="inp" style="width:110px" placeholder="Versi MC">
+        <select id="s-sort" class="inp"><option value="relevance">Relevan</option><option value="popular">Terpopuler</option><option value="new">Terbaru</option></select>
+        <button class="ghost" id="s-go">Cari</button>
+      </div>
+      <div class="info" id="s-info"></div>
+      <div class="results" id="s-list"></div>
+      <button class="ghost more" id="s-more" style="display:none">Muat lebih banyak</button>
+    </section>
+
+    <section class="view" id="v-settings">
+      <h1>Setting</h1><p class="sub">Pilih tema tampilan.</p>
+      <div class="grid3">
+        <button class="card tcard" data-t="dark"><span class="prev p-dark"></span><b>Hitam</b></button>
+        <button class="card tcard" data-t="light"><span class="prev p-light"></span><b>Putih</b></button>
+        <button class="card tcard" data-t="galaxy"><span class="prev p-galaxy"></span><b>Galaxy</b></button>
+      </div>
+      <h2 class="h2">CurseForge API Key</h2>
+      <p class="hint">Dibutuhkan untuk mencari di CurseForge. Gratis: daftar di console.curseforge.com, lalu buat API key.</p>
+      <div class="sbar"><input id="cfkey" type="password" class="inp grow" placeholder="Tempel API key di sini"><button class="ghost" id="cfsave">Simpan</button><button class="ghost" id="cfweb">Buka situs</button></div>
+      <h2 class="h2">Tentang</h2>
+      <div class="card about"><img src="logo.png" alt=""><div><b>ToolsOptimizeMine</b><small>Versi 1.50</small><p>Dibuat oleh <b>MorganTzyy</b><br>Didukung oleh <b>Claude AI</b></p></div></div>
+    </section>
+  </main>
+</div>
+<template id="runbox">
+  <button class="primary go">Mulai</button>
+  <div class="bar"><i></i></div>
+  <pre class="log"></pre>
+  <div class="result"><div class="rt"></div><button class="ghost open">Buka folder</button></div>
+</template>
+<div id="toast"></div>
+<script src="app.js"></script>
+<script src="search.js"></script>
+</body>
+</html>

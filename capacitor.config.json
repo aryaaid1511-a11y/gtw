@@ -1,0 +1,6 @@
+{
+  "appId": "com.morgantzyy.toolsoptimizemine",
+  "appName": "ToolsOptimizeMine",
+  "webDir": "www",
+  "plugins": { "CapacitorHttp": { "enabled": true } }
+}
